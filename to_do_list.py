@@ -7,8 +7,64 @@ class ToDoList:
         pass
 
     def setup_ui(self):
-        pass
+        title_lable = tk.Label(self.root, text='To-Do List', 
+                                       font=('Helvetica', 22, 'bold'), 
+                                       bg='#f0f4f7',
+                                       fg='#333')
+        title_lable.pack(pady=10)
 
+        input_frame = tk.Frame(self.root, bg='#f0f4f7')
+        input_frame.pack(pady=10)
+
+        self.text_entry = tk.Entry(self.root, input_frame, 
+                                   font=('Helvetica', 22), width=30)
+        self.text_entry.pack(side='left', padx=(0, 10))
+
+        add_button = tk.Button(input_frame, text='Add task', 
+                               font=('Helvetica', 11, 'bold'),
+                               bg='#27ae60', fg='white',
+                               padx=10, command=self.add_task)
+        add_button.pack(side='left')
+
+        list_frame = tk.Frame(self.root, bg='#f0f4f7')
+        list_frame.pack(pady=10, fill='both', expand=True)
+
+        self.task_listbox = tk.Listbox(list_frame, font=('Helvetica', 11, 'bold'),
+                                       width=45, height=10, activestyle='none')
+        self.task_listbox.pack(side='left', fill='both', expand=True)
+
+        scrollbar = tk.Scrollbar(list_frame)
+        scrollbar.pack(side='right', fill='y')
+
+        self.task_listbox.config(yscrollcommand=scrollbar.set)
+        scrollbar.config(command=self.task_listbox.yview)
+
+        self.info_label = tk.Label(self.root, text = '', 
+                                   font=('Helvetica', 11, 'bold'),
+                                   bg='#f0f4f7', fg='#007acc')
+        self.info_label.pack(pady=5)
+
+        button_frame = tk.Frame(self.root, bg='#f0f4f7')
+        button_frame.pack(pady=10)
+
+        mark_done_button = tk.Button(button_frame, text='Mark as Done',
+                                     font=('Helvetica', 11, 'bold'),
+                                     bg='#2980b9', fg='white',
+                                     padx=10, command=self.mark_done)
+        mark_done_button.pack(side='left', padx=5)
+
+        delete_button = tk.Button(button_frame, text='Delete Task',
+                                  font=('Helvetica', 11, 'bold'),
+                                  bg='#c0392b', fg='white', padx=10,
+                                  command=self.delete_task)
+        delete_button.pack(side='left', padx=5)
+
+        clear_button = tk.Button(button_frame, text='Clear All',
+                                 font=('Helvetica', 11, 'bold'),
+                                 bg='#7f8c8d', fg='white', padx=10,
+                                 command=self.clear_all)
+        clear_button.pack(side='left', padx=5)
+        
     def refresh_listbox(self):
         pass
 
