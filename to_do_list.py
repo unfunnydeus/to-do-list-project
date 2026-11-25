@@ -3,8 +3,12 @@ from tkinter import messagebox
 
 
 class ToDoList:
-    def __init__(self):
-        pass
+    def __init__(self, root):
+        self.root = root
+        self.root.title("To-Do List")
+        self.root.geometry("500x450")
+        self.root.resizable(False, False)
+        self.root.configure(bg = "#FF0000")
 
     def setup_ui(self):
         title_lable = tk.Label(self.root, text='To-Do List', 
@@ -66,10 +70,22 @@ class ToDoList:
         clear_button.pack(side='left', padx=5)
         
     def refresh_listbox(self):
-        pass
+        self.task_listbox.delete(0, tk.END)
+        for index, task in enumerate(self.tasks, start = 1):
+            status = "✅" if task["Done"] else "❌"
+            display_text = f"{index}.{task['task']} [{status}]"
+            self.task_listbox.insert(tk.END, display_text)
+
 
     def add_task(self):
-        pass
+        task_text = self.text_entry.get().strip()
+        if not task_text:
+            self.info_label.config(text = "")
+            return
+        self.tasks.append({"task": task_text, "Done" : False})
+        self.task_entry.delete(0, tk.END)
+        self.info_label.config(text = f"Task '{task_text}' added!")
+        self.refresh_listbox()
 
     def get_selected_index(self):
         pass
