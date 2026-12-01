@@ -9,6 +9,9 @@ class ToDoList:
         self.root.geometry("500x450")
         self.root.resizable(False, False)
         self.root.configure(bg = "#FF0000")
+        # ниже создаём список задач до настройки интерфейса, без этого просто красный фон
+        self.tasks = [] 
+        self.setup_ui()
 
     def setup_ui(self):
         title_lable = tk.Label(self.root, text='To-Do List', 
@@ -20,7 +23,7 @@ class ToDoList:
         input_frame = tk.Frame(self.root, bg='#f0f4f7')
         input_frame.pack(pady=10)
 
-        self.text_entry = tk.Entry(self.root, input_frame, 
+        self.text_entry = tk.Entry(input_frame, #  было в начале self.root, гпт сказал убрать
                                    font=('Helvetica', 22), width=30)
         self.text_entry.pack(side='left', padx=(0, 10))
 
@@ -83,7 +86,7 @@ class ToDoList:
             self.info_label.config(text = "")
             return
         self.tasks.append({"task": task_text, "Done" : False})
-        self.task_entry.delete(0, tk.END)
+        self.text_entry.delete(0, tk.END)
         self.info_label.config(text = f"Task '{task_text}' added!")
         self.refresh_listbox()
 
@@ -125,8 +128,10 @@ class ToDoList:
             self.refresh_listbox()
             self.info_label.config(text = "All tasks cleared!")
                                
-
-
-if __name__ == '__main__':
+                               
+#Цикл удерживает окно открытым
+if __name__ == "__main__":
     root = tk.Tk()
     app = ToDoList(root)
+    root.mainloop()
+
