@@ -88,16 +88,43 @@ class ToDoList:
         self.refresh_listbox()
 
     def get_selected_index(self):
-        pass
-
+        selection = self.task_listbox.curselection()
+        if not selection:
+            messagebox.showinfo("No Selection", "Please select a task first.") 
+            return None
+        return selection[0]
+    
+    
     def mark_done(self):
-        pass
-
+        index = self.get_selected_index()
+    
+        if index is None:
+            return
+    
+        self.tasks[index]["Done"] = True
+        self.info_label.config(text = "Task marked as done!")
+        self.refresh_listbox()
+    
+    
     def delete_task(self):
-        pass
+        index = self.get_selected_index()
+        if index is None:
+            return
 
+        removed = self.tasks.pop(index)
+        self.info_label.config(text = f"Deleted task: {removed['task']}")
+        self.refresh_listbox()
+    
+    
     def clear_all(self):
-        pass
+        if not self.tasks:
+            self.info_label.config(text = "No tasks to clear.")
+            return
+        if messagebox.askyesno("Clear All","Are you sure you want to delete all tasks?"):
+            self.tasks.clear()
+            self.refresh_listbox()
+            self.info_label.config(text = "All tasks cleared!")
+                               
 
 
 if __name__ == '__main__':
