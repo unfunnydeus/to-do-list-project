@@ -29,7 +29,7 @@ class ToDoList:
 
         add_button = tk.Button(input_frame, text='Add task', 
                                font=('Helvetica', 11, 'bold'),
-                               bg='#27ae60', fg='white',
+                               bg='#1D4ED8', fg='#1D4ED8',
                                padx=10, command=self.add_task)
         add_button.pack(side='left')
 
@@ -56,19 +56,19 @@ class ToDoList:
 
         mark_done_button = tk.Button(button_frame, text='Mark as Done',
                                      font=('Helvetica', 11, 'bold'),
-                                     bg='#2980b9', fg='white',
+                                     bg='#2980b9', fg='#166534',
                                      padx=10, command=self.mark_done)
         mark_done_button.pack(side='left', padx=5)
 
         delete_button = tk.Button(button_frame, text='Delete Task',
                                   font=('Helvetica', 11, 'bold'),
-                                  bg='#c0392b', fg='white', padx=10,
+                                  bg='#c0392b', fg='#1F2937', padx=10,
                                   command=self.delete_task)
         delete_button.pack(side='left', padx=5)
 
         clear_button = tk.Button(button_frame, text='Clear All',
                                  font=('Helvetica', 11, 'bold'),
-                                 bg='#7f8c8d', fg='white', padx=10,
+                                 bg='#7f8c8d', fg='#991B1B', padx=10,
                                  command=self.clear_all)
         clear_button.pack(side='left', padx=5)
         
