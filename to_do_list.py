@@ -8,7 +8,7 @@ class ToDoList:
         self.root.title("To-Do List")
         self.root.geometry("500x450")
         self.root.resizable(False, False)
-        self.root.configure(bg = "#FF0000")
+        self.root.configure(bg = "#f0f4f7") # исправил цвет фона
         # ниже создаём список задач до настройки интерфейса, без этого просто красный фон
         self.tasks = [] 
         self.setup_ui()
@@ -24,7 +24,7 @@ class ToDoList:
         input_frame.pack(pady=10)
 
         self.text_entry = tk.Entry(input_frame, #  было в начале self.root, гпт сказал убрать
-                                   font=('Helvetica', 22), width=30)
+                                   font=('Helvetica', 12), width=30) # исправил размер шрифта
         self.text_entry.pack(side='left', padx=(0, 10))
 
         add_button = tk.Button(input_frame, text='Add task', 
