@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
+from hotkey import setup_hotkeys
 
 
 class ToDoList:
@@ -7,10 +8,11 @@ class ToDoList:
         self.root = root
         self.root.title("To-Do List")
         self.root.geometry("700x500") #расширил окно
-        self.root.resizable(False, False)
+        self.root.resizable(True, True) # поставил Truе - можно растягивать окно по ширине и длине
         self.root.configure(bg = "#f0f4f7")
         self.tasks = [] 
         self.setup_ui()
+        setup_hotkeys(self)
 
     def setup_ui(self):
         '''Создает графический интерфейс.
@@ -125,7 +127,7 @@ class ToDoList:
             self.task_listbox.insert(tk.END, display_text)
 
 
-    def add_task(self):
+    def add_task(self, event=None):
         task_text = self.text_entry.get().strip()
         if not task_text:
             self.info_label.config(text = "")
@@ -143,7 +145,7 @@ class ToDoList:
         return selection[0]
     
     
-    def mark_done(self):
+    def mark_done(self, event=None):
         index = self.get_selected_index()
     
         if index is None:
@@ -154,7 +156,7 @@ class ToDoList:
         self.refresh_listbox()
     
     
-    def delete_task(self):
+    def delete_task(self, event=None):
         index = self.get_selected_index()
         if index is None:
             return
