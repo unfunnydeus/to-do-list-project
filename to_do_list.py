@@ -6,7 +6,7 @@ class ToDoList:
     def __init__(self, root):
         self.root = root
         self.root.title("To-Do List")
-        self.root.geometry("500x450")
+        self.root.geometry("700x500") #расширил окно
         self.root.resizable(False, False)
         self.root.configure(bg = "#f0f4f7")
         self.tasks = [] 
@@ -19,18 +19,32 @@ class ToDoList:
                                        fg='#333')
         title_lable.pack(pady=10)
 
+        entry_text_lable = tk.Label(self.root, text='Введите название задачи:', 
+                                    font=('Helvetica', 12, 'bold'), 
+                                    bg='#f0f4f7', fg='#333')
+        entry_text_lable.pack(anchor='nw', padx=15)
+        
         input_frame = tk.Frame(self.root, bg='#f0f4f7')
-        input_frame.pack(pady=10)
+        input_frame.pack(pady=0)
 
         self.text_entry = tk.Entry(input_frame, 
-                                   font=('Helvetica', 12), width=30) 
-        self.text_entry.pack(side='left', padx=(0, 10))
+                                   font=('Helvetica', 12), width=60) 
+        self.text_entry.pack(side='left', padx=(0, 10), pady=0)
 
         add_button = tk.Button(input_frame, text='Add task', 
                                font=('Helvetica', 11, 'bold'),
                                bg='green', fg='black',
                                padx=10, command=self.add_task)
-        add_button.pack(side='left')
+        add_button.pack(side='left', padx=10)
+
+        entry_text_lable = tk.Label(self.root, text='Введите дедлайн задачи (формат: dd.mm.yy):', 
+                                    font=('Helvetica', 12, 'bold'), 
+                                    bg='#f0f4f7', fg='#333')
+        entry_text_lable.pack(anchor='nw', padx=15)
+
+        self.deadline_entry = tk.Entry(self.root,
+                                       font=('Helvetica', 12), width=60)
+        self.deadline_entry.pack(anchor='nw', padx=15, pady=0)
 
         list_frame = tk.Frame(self.root, bg='#f0f4f7')
         list_frame.pack(pady=10, fill='both', expand=True)
@@ -71,11 +85,13 @@ class ToDoList:
                                  command=self.clear_all)
         clear_button.pack(side='left', padx=5)
         
-    def refresh_listbox(self):
+    def refresh_listbox(self, deadline=''):
+        deadline = '[до ' + deadline + ']' if deadline else '' # Добавить дедлайн к задаче
+
         self.task_listbox.delete(0, tk.END)
         for index, task in enumerate(self.tasks, start = 1):
             status = "✅" if task["Done"] else "❌"
-            display_text = f"{index}.{task['task']} [{status}]"
+            display_text = f"{index}.{task['task']} [{status}] {deadline}"
             self.task_listbox.insert(tk.END, display_text)
 
 
@@ -86,8 +102,8 @@ class ToDoList:
             return
         self.tasks.append({"task": task_text, "Done" : False})
         self.text_entry.delete(0, tk.END)
-        self.info_label.config(text = f"Task '{task_text}' added!")
-        self.refresh_listbox()
+        self.info_label.config(text = f"Task '{task_text}' added")
+        self.refresh_listbox(self.deadline_entry.get())
 
     def get_selected_index(self):
         selection = self.task_listbox.curselection()
