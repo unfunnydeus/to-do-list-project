@@ -8,7 +8,9 @@ class ToDoList:
         self.root.title("To-Do List")
         self.root.geometry("500x450")
         self.root.resizable(False, False)
-        self.root.configure(bg = "#FF0000")
+        self.root.configure(bg = "#f0f4f7")
+        self.tasks = [] 
+        self.setup_ui()
 
     def setup_ui(self):
         title_lable = tk.Label(self.root, text='To-Do List', 
@@ -20,13 +22,13 @@ class ToDoList:
         input_frame = tk.Frame(self.root, bg='#f0f4f7')
         input_frame.pack(pady=10)
 
-        self.text_entry = tk.Entry(self.root, input_frame, 
-                                   font=('Helvetica', 22), width=30)
+        self.text_entry = tk.Entry(input_frame, 
+                                   font=('Helvetica', 12), width=30) 
         self.text_entry.pack(side='left', padx=(0, 10))
 
         add_button = tk.Button(input_frame, text='Add task', 
                                font=('Helvetica', 11, 'bold'),
-                               bg='#27ae60', fg='white',
+                               bg='green', fg='black',
                                padx=10, command=self.add_task)
         add_button.pack(side='left')
 
@@ -53,19 +55,19 @@ class ToDoList:
 
         mark_done_button = tk.Button(button_frame, text='Mark as Done',
                                      font=('Helvetica', 11, 'bold'),
-                                     bg='#2980b9', fg='white',
+                                     bg='#2980b9', fg='black',
                                      padx=10, command=self.mark_done)
         mark_done_button.pack(side='left', padx=5)
 
         delete_button = tk.Button(button_frame, text='Delete Task',
                                   font=('Helvetica', 11, 'bold'),
-                                  bg='#c0392b', fg='white', padx=10,
+                                  bg='#c0392b', fg='#1F2937', padx=10,
                                   command=self.delete_task)
         delete_button.pack(side='left', padx=5)
 
         clear_button = tk.Button(button_frame, text='Clear All',
                                  font=('Helvetica', 11, 'bold'),
-                                 bg='#7f8c8d', fg='white', padx=10,
+                                 bg='#7f8c8d', fg='black', padx=10,
                                  command=self.clear_all)
         clear_button.pack(side='left', padx=5)
         
@@ -83,7 +85,7 @@ class ToDoList:
             self.info_label.config(text = "")
             return
         self.tasks.append({"task": task_text, "Done" : False})
-        self.task_entry.delete(0, tk.END)
+        self.text_entry.delete(0, tk.END)
         self.info_label.config(text = f"Task '{task_text}' added!")
         self.refresh_listbox()
 
@@ -125,8 +127,8 @@ class ToDoList:
             self.refresh_listbox()
             self.info_label.config(text = "All tasks cleared!")
                                
-
-
-if __name__ == '__main__':
+                               
+if __name__ == "__main__":
     root = tk.Tk()
     app = ToDoList(root)
+    root.mainloop()
