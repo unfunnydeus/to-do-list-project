@@ -51,7 +51,7 @@ class ToDoList:
                                padx=10, command=self.add_task)
         add_button.pack(side='left', padx=10)
 
-        entry_text_lable = tk.Label(self.root, text='Введите дедлайн задачи (формат: dd.mm.yy):', 
+        entry_text_lable = tk.Label(self.root, text='Введите дедлайн задачи (формат: dd.mm.yyyy):', 
                                     font=('Helvetica', 12, 'bold'), 
                                     bg='#f0f4f7', fg='#333')
         entry_text_lable.pack(anchor='nw', padx=15)
