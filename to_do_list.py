@@ -8,8 +8,7 @@ class ToDoList:
         self.root.title("To-Do List")
         self.root.geometry("500x450")
         self.root.resizable(False, False)
-        self.root.configure(bg = "#f0f4f7") # исправил цвет фона
-        # ниже создаём список задач до настройки интерфейса, без этого просто красный фон
+        self.root.configure(bg = "#f0f4f7")
         self.tasks = [] 
         self.setup_ui()
 
@@ -23,13 +22,13 @@ class ToDoList:
         input_frame = tk.Frame(self.root, bg='#f0f4f7')
         input_frame.pack(pady=10)
 
-        self.text_entry = tk.Entry(input_frame, #  было в начале self.root, гпт сказал убрать
-                                   font=('Helvetica', 12), width=30) # исправил размер шрифта
+        self.text_entry = tk.Entry(input_frame, 
+                                   font=('Helvetica', 12), width=30) 
         self.text_entry.pack(side='left', padx=(0, 10))
 
         add_button = tk.Button(input_frame, text='Add task', 
                                font=('Helvetica', 11, 'bold'),
-                               bg='#1D4ED8', fg='#1D4ED8',
+                               bg='green', fg='black',
                                padx=10, command=self.add_task)
         add_button.pack(side='left')
 
@@ -56,7 +55,7 @@ class ToDoList:
 
         mark_done_button = tk.Button(button_frame, text='Mark as Done',
                                      font=('Helvetica', 11, 'bold'),
-                                     bg='#2980b9', fg='#166534',
+                                     bg='#2980b9', fg='black',
                                      padx=10, command=self.mark_done)
         mark_done_button.pack(side='left', padx=5)
 
@@ -68,7 +67,7 @@ class ToDoList:
 
         clear_button = tk.Button(button_frame, text='Clear All',
                                  font=('Helvetica', 11, 'bold'),
-                                 bg='#7f8c8d', fg='#991B1B', padx=10,
+                                 bg='#7f8c8d', fg='black', padx=10,
                                  command=self.clear_all)
         clear_button.pack(side='left', padx=5)
         
@@ -129,9 +128,7 @@ class ToDoList:
             self.info_label.config(text = "All tasks cleared!")
                                
                                
-#Цикл удерживает окно открытым
 if __name__ == "__main__":
     root = tk.Tk()
     app = ToDoList(root)
     root.mainloop()
-
