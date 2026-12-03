@@ -13,6 +13,20 @@ class ToDoList:
         self.setup_ui()
 
     def setup_ui(self):
+        '''Создает графический интерфейс.
+        
+        Последовательно создает и отображает на экране:
+        название приложения, окно ввода названия задачи,
+        окно ввода дедлайна задачи и кнопки создания
+        задачи, удаления и тд.
+
+        Args:
+            self(ToDoList): Объект класса ToDoList.
+        
+        Returns:
+            None.
+        '''
+
         title_lable = tk.Label(self.root, text='To-Do List', 
                                        font=('Helvetica', 22, 'bold'), 
                                        bg='#f0f4f7',
@@ -85,11 +99,27 @@ class ToDoList:
                                  command=self.clear_all)
         clear_button.pack(side='left', padx=5)
         
-    def refresh_listbox(self, deadline=''):
-        deadline = '[до ' + deadline + ']' if deadline else '' # Добавить дедлайн к задаче
+    def refresh_listbox(self):
+        '''Обновляет отображение списка задач.
+        
+        Сначала уберает все задачи, затем циклом проходится по
+        self.task и последовательно отображает каждую задачу на экран.
+
+        Args:
+            self(ToDoList): Объект класса ToDoList.
+        
+        Returns:
+            None
+        '''
 
         self.task_listbox.delete(0, tk.END)
         for index, task in enumerate(self.tasks, start = 1):
+            # Добавить дедлайн к задаче
+            if 'deadline' in task and task['deadline'] is not None:
+                deadline = '[до ' + deadline + ']'
+            else:
+                deadline = ''
+
             status = "✅" if task["Done"] else "❌"
             display_text = f"{index}.{task['task']} [{status}] {deadline}"
             self.task_listbox.insert(tk.END, display_text)
@@ -103,7 +133,7 @@ class ToDoList:
         self.tasks.append({"task": task_text, "Done" : False})
         self.text_entry.delete(0, tk.END)
         self.info_label.config(text = f"Task '{task_text}' added")
-        self.refresh_listbox(self.deadline_entry.get())
+        self.refresh_listbox()
 
     def get_selected_index(self):
         selection = self.task_listbox.curselection()
