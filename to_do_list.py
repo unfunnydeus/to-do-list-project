@@ -1,7 +1,10 @@
 import tkinter as tk
 from tkinter import ttk
-import ctypes
 from tkinter import messagebox
+
+import ctypes
+from PIL import Image, ImageTk
+
 from hotkey import setup_hotkeys
 
 
@@ -66,11 +69,11 @@ class ToDoList:
         Returns:
             None.
         '''
-
-        title_lable = tk.Label(self.root, text='To-Do List', 
-                                       font=('Helvetica', 22, 'bold'), 
+        title_label_image = self.create_image(r"./assets/To_do_list.png", 404, 101)
+        title_lable = tk.Label(self.root, image=title_label_image, 
                                        bg=self.BG_COLOR,
                                        fg=self.MAIN_TEXT_COLOR)
+        title_lable.image = title_label_image
         title_lable.pack(pady=10)
 
         entry_text_lable = tk.Label(self.root, text='Введите название задачи:', 
@@ -119,7 +122,7 @@ class ToDoList:
         self.task_listbox.pack(side='left', fill='both', expand=True)
 
         scrollbar = tk.Scrollbar(list_frame)
-        scrollbar.pack(side='right', fill='y')
+        scrollbar.pack(side='right', padx=5, fill='y')
 
         self.task_listbox.config(yscrollcommand=scrollbar.set)
         scrollbar.config(command=self.task_listbox.yview)
@@ -175,6 +178,27 @@ class ToDoList:
             display_text = f"{index}.{task['task']} [{status}] {deadline}"
             self.task_listbox.insert(tk.END, display_text)
 
+    def create_image(self, path, x=None, y=None):
+        '''Создать объект с изображением.
+        
+        ARGS:
+            self (ToDoList): Объект класса ToDoList.
+            path (str): Путь к файлу с изображением.
+            x (int): Масштабирование изображения по горизонтали.
+            y (int): Масштабирование изображения по вертикали.
+
+        RETURNS:
+            PhotoImage: Объект с изображением.
+        '''
+        
+        image = Image.open(path)
+
+        if x is not None and y is not None:
+            image = image.resize((x, y))
+
+        tk_image = ImageTk.PhotoImage(image)
+
+        return tk_image
 
     def add_task(self, event=None):
         task_text = self.text_entry.get().strip()
