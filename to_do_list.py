@@ -1,21 +1,59 @@
 import tkinter as tk
+from tkinter import ttk
+import ctypes
 from tkinter import messagebox
 from hotkey import setup_hotkeys
 
 
 class ToDoList:
+    BG_COLOR = '#02123C'
+    MAIN_TEXT_COLOR = '#F3F5FF'
+    BORDER_COLOR = "#888888"
+    ENTRY_COLOR = "#192439"
+    INFO_LABEL_COLOR = '#888888'
+
     def __init__(self, root):
         self.root = root
         self.root.title("To-Do List")
-        self.root.geometry("700x500") #расширил окно
+        self.root.geometry("800x600") #расширил окно
         self.root.resizable(True, True) # поставил Truе - можно растягивать окно по ширине и длине
-        self.root.configure(bg = "#f0f4f7")
+        self.root.configure(bg = self.BG_COLOR)
+        ToDoList.set_dark_title_bar(self.root)
         self.tasks = [] 
         self.setup_ui()
         setup_hotkeys(self)
 
+    @classmethod
+    def set_dark_title_bar(self, window):
+        '''Сделать цвет рамки окна windows темным.
+        
+        ARGS:
+            self(ToDoList): Объект класса ToDoList.
+            window(Tk): Окно приложения ToDoList.
+        
+        RETURNS:
+            None.
+        '''
+
+        window.update()  # Нужно, чтобы окно получило HWND
+        hwnd = ctypes.windll.user32.GetParent(window.winfo_id())
+
+        value = ctypes.c_int(1)  # 1 — тёмная рамка, 0 — светлая
+        DWMWA_USE_IMMERSIVE_DARK_MODE = 20
+
+        res = ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, 
+                                                         DWMWA_USE_IMMERSIVE_DARK_MODE,
+                                                         ctypes.byref(value),
+                                                         ctypes.sizeof(value))
+
+        # На старых сборках Windows 10 используется атрибут 19
+        if res != 0:
+            ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, 19, 
+                                                       ctypes.byref(value), 
+                                                       ctypes.sizeof(value))
+
     def setup_ui(self):
-        '''Создает графический интерфейс.
+        '''Создать графический интерфейс.
         
         Последовательно создает и отображает на экране:
         название приложения, окно ввода названия задачи,
@@ -31,42 +69,53 @@ class ToDoList:
 
         title_lable = tk.Label(self.root, text='To-Do List', 
                                        font=('Helvetica', 22, 'bold'), 
-                                       bg='#f0f4f7',
-                                       fg='#333')
+                                       bg=self.BG_COLOR,
+                                       fg=self.MAIN_TEXT_COLOR)
         title_lable.pack(pady=10)
 
         entry_text_lable = tk.Label(self.root, text='Введите название задачи:', 
                                     font=('Helvetica', 12, 'bold'), 
-                                    bg='#f0f4f7', fg='#333')
-        entry_text_lable.pack(anchor='nw', padx=15)
+                                    bg= self.BG_COLOR, fg=self.MAIN_TEXT_COLOR)
+        entry_text_lable.pack(anchor='nw', padx=20)
         
-        input_frame = tk.Frame(self.root, bg='#f0f4f7')
-        input_frame.pack(pady=0)
+        input_frame = tk.Frame(self.root, bg=self.BG_COLOR)
+        input_frame.pack(anchor='nw', pady=0)
 
         self.text_entry = tk.Entry(input_frame, 
-                                   font=('Helvetica', 12), width=60) 
-        self.text_entry.pack(side='left', padx=(0, 10), pady=0)
+                                   font=('Helvetica', 12), width=60,
+                                   highlightthickness=3, relief='flat',
+                                   highlightbackground=self.BORDER_COLOR,
+                                   bg=self.ENTRY_COLOR, fg=self.MAIN_TEXT_COLOR,
+                                   insertbackground=self.MAIN_TEXT_COLOR) 
+        self.text_entry.pack(side='left', padx=20, pady=0)
 
         add_button = tk.Button(input_frame, text='Add task', 
                                font=('Helvetica', 11, 'bold'),
                                bg='green', fg='black',
                                padx=10, command=self.add_task)
-        add_button.pack(side='left', padx=10)
+        add_button.pack(side='top', padx=10)
 
         entry_text_lable = tk.Label(self.root, text='Введите дедлайн задачи (формат: dd.mm.yyyy):', 
                                     font=('Helvetica', 12, 'bold'), 
-                                    bg='#f0f4f7', fg='#333')
-        entry_text_lable.pack(anchor='nw', padx=15)
+                                    bg=self.BG_COLOR, fg=self.MAIN_TEXT_COLOR)
+        entry_text_lable.pack(anchor='nw', padx=20)
 
         self.deadline_entry = tk.Entry(self.root,
-                                       font=('Helvetica', 12), width=60)
-        self.deadline_entry.pack(anchor='nw', padx=15, pady=0)
+                                       font=('Helvetica', 12), width=60,
+                                       highlightthickness=3, relief='flat',
+                                       highlightbackground=self.BORDER_COLOR,
+                                       bg=self.ENTRY_COLOR, fg=self.MAIN_TEXT_COLOR,
+                                       insertbackground=self.MAIN_TEXT_COLOR)
+        self.deadline_entry.pack(anchor='nw', padx=20, pady=0)
 
-        list_frame = tk.Frame(self.root, bg='#f0f4f7')
-        list_frame.pack(pady=10, fill='both', expand=True)
+        list_frame = tk.Frame(self.root, bg=self.BG_COLOR)
+        list_frame.pack(padx=20, pady=10, fill='both', expand=True)
 
         self.task_listbox = tk.Listbox(list_frame, font=('Helvetica', 11, 'bold'),
-                                       width=45, height=10, activestyle='none')
+                                       width=45, height=10, activestyle='none',
+                                       bg=self.ENTRY_COLOR, fg=self.MAIN_TEXT_COLOR,
+                                       highlightthickness=3, relief='flat',
+                                       highlightbackground=self.BORDER_COLOR)
         self.task_listbox.pack(side='left', fill='both', expand=True)
 
         scrollbar = tk.Scrollbar(list_frame)
@@ -77,10 +126,10 @@ class ToDoList:
 
         self.info_label = tk.Label(self.root, text = '', 
                                    font=('Helvetica', 11, 'bold'),
-                                   bg='#f0f4f7', fg='#007acc')
+                                   bg=self.BG_COLOR, fg=self.INFO_LABEL_COLOR)
         self.info_label.pack(pady=5)
 
-        button_frame = tk.Frame(self.root, bg='#f0f4f7')
+        button_frame = tk.Frame(self.root, bg=self.BG_COLOR)
         button_frame.pack(pady=10)
 
         mark_done_button = tk.Button(button_frame, text='Mark as Done',
@@ -102,7 +151,7 @@ class ToDoList:
         clear_button.pack(side='left', padx=5)
         
     def refresh_listbox(self):
-        '''Обновляет отображение списка задач.
+        '''Обновить отображение списка задач.
         
         Сначала уберает все задачи, затем циклом проходится по
         self.task и последовательно отображает каждую задачу на экран.
