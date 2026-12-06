@@ -8,6 +8,9 @@ from PIL import Image, ImageTk
 from hotkey import setup_hotkeys
 
 
+import sys # метод, который проверяет систему
+
+
 class ToDoList:
     BG_COLOR = '#02123C'
     MAIN_TEXT_COLOR = '#F3F5FF'
@@ -16,12 +19,14 @@ class ToDoList:
     INFO_LABEL_COLOR = '#888888'
 
     def __init__(self, root):
+
         self.root = root
         self.root.title("To-Do List")
         self.root.geometry("1024x768") #расширил окно
         self.root.resizable(True, True) # поставил Truе - можно растягивать окно по ширине и длине
         self.root.configure(bg = self.BG_COLOR)
-        ToDoList.set_dark_title_bar(self.root)
+        if sys.platform == "win32": # если винда, то делаем это, если мак, то условие ложное и выполняется
+            ToDoList.set_dark_title_bar(self.root)
         self.tasks = [] 
         self.setup_ui()
         setup_hotkeys(self)
