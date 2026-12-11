@@ -17,10 +17,9 @@ class Button:
                                bg=self.BG_COLOR, bd=0,
                                padx=10, command=self.add_task)
 
-        add_button.bind('<ButtonPress-1>',
-                        lambda event: event.widget.config(
-                            image=add_button_image2,
-                            activebackground=self.BG_COLOR))
+        add_button.bind('<ButtonPress-1>', 
+                        lambda event: event.widget.config(image=add_button_image2, 
+                                                           activebackground=self.BG_COLOR))
         add_button.bind('<ButtonRelease-1>',
                         lambda event: event.widget.config(image=add_button_image1))
 
@@ -42,12 +41,10 @@ class Button:
                                      padx=10, command=self.mark_done)
 
         mark_done_button.bind('<ButtonPress-1>',
-                              lambda event: event.widget.config(
-                                  image=mark_done_button_image2,
-                                  activebackground=self.BG_COLOR))
-        mark_done_button.bind('<ButtonRelease-1>',
-                              lambda event: event.widget.config(
-                                  image=mark_done_button_image1))
+                              lambda event: event.widget.config(image=mark_done_button_image2, 
+                                                                activebackground=self.BG_COLOR))
+        mark_done_button.bind('<ButtonRelease-1>', 
+                              lambda event: event.widget.config(image=mark_done_button_image1))
 
         mark_done_button.pack(side='left', padx=5)
 
@@ -66,13 +63,11 @@ class Button:
                                   bg=self.BG_COLOR, bd=0,
                                   padx=10, command=self.delete_task)
 
-        delete_button.bind('<ButtonPress-1>',
-                           lambda event: event.widget.config(
-                               image=delete_button_image2,
-                               activebackground=self.BG_COLOR))
+        delete_button.bind('<ButtonPress-1>', 
+                           lambda event: event.widget.config(image=delete_button_image2,
+                                                             activebackground=self.BG_COLOR))
         delete_button.bind('<ButtonRelease-1>',
-                           lambda event: event.widget.config(
-                               image=delete_button_image1))
+                           lambda event: event.widget.config(image=delete_button_image1))
 
         delete_button.pack(side='left', padx=5)
 
@@ -92,12 +87,10 @@ class Button:
                                  padx=10, command=self.clear_all)
 
         clear_button.bind('<ButtonPress-1>',
-                          lambda event: event.widget.config(
-                              image=clear_button_image2,
-                              activebackground=self.BG_COLOR))
+                          lambda event: event.widget.config(image=clear_button_image2,
+                                                            activebackground=self.BG_COLOR))
         clear_button.bind('<ButtonRelease-1>',
-                          lambda event: event.widget.config(
-                              image=clear_button_image1))
+                          lambda event: event.widget.config(image=clear_button_image1))
 
         clear_button.pack(side='left', padx=5)
 
@@ -112,15 +105,12 @@ class Button:
         exit_button_image2 = self.create_image(self.paths[7], 100, 66)
 
         exit_button = tk.Button(self.root, image=exit_button_image1,
-                                     bg=self.BG_COLOR, bd=0,
-                                     padx=10, command=quit)
+                                bg=self.BG_COLOR, bd=0, command=quit)
 
         exit_button.bind('<ButtonPress-1>',
-                         lambda event: event.widget.config(
-                             image=exit_button_image2,
-                             activebackground=self.BG_COLOR))
+                         lambda event: event.widget.config(image=exit_button_image2,
+                                                           activebackground=self.BG_COLOR))
         exit_button.bind('<ButtonRelease-1>',
-                         lambda event: event.widget.config(
-                             image=exit_button_image1))
+                         lambda event: event.widget.config(image=exit_button_image1))
 
         exit_button.place(x=930, y=693)

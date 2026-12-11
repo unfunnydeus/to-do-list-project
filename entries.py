@@ -11,10 +11,13 @@ class Entry:
         '''
 
         self.text_entry = tk.Entry(frame,
-                                   font=('Helvetica', 14), width=65,
-                                   highlightthickness=3, relief='flat',
+                                   font=('Helvetica', 14), 
+                                   width=65,
+                                   highlightthickness=3, 
+                                   relief='flat',
                                    highlightbackground=self.BORDER_COLOR,
-                                   bg=self.ENTRY_COLOR, fg=self.MAIN_TEXT_COLOR,
+                                   bg=self.ENTRY_COLOR, 
+                                   fg=self.MAIN_TEXT_COLOR,
                                    insertbackground=self.MAIN_TEXT_COLOR)
         self.text_entry.pack(side='left', padx=20, pady=0)
 
@@ -26,9 +29,12 @@ class Entry:
         '''
                 
         self.deadline_entry = tk.Entry(self.root,
-                                       font=('Helvetica', 14), width=65,
-                                       highlightthickness=3, relief='flat',
+                                       font=('Helvetica', 14), 
+                                       width=65,
+                                       highlightthickness=3, 
+                                       relief='flat',
                                        highlightbackground=self.BORDER_COLOR,
-                                       bg=self.ENTRY_COLOR, fg=self.MAIN_TEXT_COLOR,
+                                       bg=self.ENTRY_COLOR, 
+                                       fg=self.MAIN_TEXT_COLOR,
                                        insertbackground=self.MAIN_TEXT_COLOR)
         self.deadline_entry.pack(anchor='nw', padx=20, pady=0)

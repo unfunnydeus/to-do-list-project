@@ -10,7 +10,8 @@ class Label:
         '''
                 
         title_label_image = self.create_image(self.paths[10], 404, 101)
-        title_lable = tk.Label(self.root, image=title_label_image,
+        title_lable = tk.Label(self.root, 
+                               image=title_label_image,
                                bg=self.BG_COLOR,
                                fg=self.MAIN_TEXT_COLOR)
         title_lable.image = title_label_image
@@ -23,9 +24,11 @@ class Label:
             self (ToDoList): Объект класса ToDoList.
         '''
                 
-        entry_text_lable = tk.Label(self.root, text='Введите название задачи:',
+        entry_text_lable = tk.Label(self.root, 
+                                    text='Введите название задачи:',
                                     font=('Helvetica', 14, 'bold'),
-                                    bg=self.BG_COLOR, fg=self.MAIN_TEXT_COLOR)
+                                    bg=self.BG_COLOR, 
+                                    fg=self.MAIN_TEXT_COLOR)
         entry_text_lable.pack(anchor='nw', padx=20)
 
     def setup_deadline_text_label(self):
@@ -52,5 +55,6 @@ class Label:
 
         self.info_label = tk.Label(self.root, text='',
                                    font=('Helvetica', 11, 'bold'),
-                                   bg=self.BG_COLOR, fg=self.INFO_LABEL_COLOR)
+                                   bg=self.BG_COLOR, 
+                                   fg=self.INFO_LABEL_COLOR)
         self.info_label.pack(pady=5)
