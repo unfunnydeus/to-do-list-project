@@ -9,11 +9,11 @@ from pathlib import Path
 
 import config
 from hotkey import setup_hotkeys
-from storage import load_tasks, save_tasks # Подключение модуля сохранения и загрузки задач
-from notifications import check_deadlines # Подключение модуля уведомлений о дедлайнах
+from storage import load_tasks, save_tasks
+from notifications import check_deadlines
 
 
-class ToDoList: # Добавлена документация класса ToDoList
+class ToDoList:
     """Приложение для задач и дедлайнов:
 
     Позволяет создавать, удалять и отмечать задачи
@@ -41,7 +41,7 @@ class ToDoList: # Добавлена документация класса ToDoL
     ENTRY_COLOR = "#192439"
     INFO_LABEL_COLOR = '#888888'
 
-    def __init__(self, root):    # Добавлена документация 
+    def __init__(self, root):
 
         """Инициализация приложения:
 
@@ -65,12 +65,12 @@ class ToDoList: # Добавлена документация класса ToDoL
         if sys.platform == "win32":
             ToDoList.set_dark_title_bar(self.root)
 
-        self.tasks = load_tasks() # Загрузка сохранённых задач из JSON-файла
+        self.tasks = load_tasks()
         self.setup_ui()
-        self.refresh_listbox() # Отображение загруженных задач при запуске
+        self.refresh_listbox()
         setup_hotkeys(self)
-        self.notified_deadlines = set() # Хранение уже показанных уведомлений
-        self.root.after(500, check_deadlines, self) # Запуск автоматической проверки дедлайнов
+        self.notified_deadlines = set()
+        self.root.after(500, check_deadlines, self)
     
     @classmethod
     def set_dark_title_bar(self, window):
@@ -387,7 +387,7 @@ class ToDoList: # Добавлена документация класса ToDoL
             "deadline": deadline
         })
 
-        save_tasks(self.tasks) # Сохранение после добавления задачи
+        save_tasks(self.tasks)
 
 
         self.text_entry.delete(0, tk.END)
@@ -432,7 +432,7 @@ class ToDoList: # Добавлена документация класса ToDoL
             return
 
         self.tasks[index]["Done"] = True
-        save_tasks(self.tasks) # Сохранение после изменения статуса задачи
+        save_tasks(self.tasks)
         self.info_label.config(text="Task marked as done!")
         self.refresh_listbox()
 
