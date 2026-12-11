@@ -9,7 +9,7 @@ class Label:
             self (ToDoList): Объект класса ToDoList.
         '''
                 
-        title_label_image = self.create_image(r"./assets/To_do_list.png", 404, 101)
+        title_label_image = self.create_image(self.paths[10], 404, 101)
         title_lable = tk.Label(self.root, image=title_label_image,
                                bg=self.BG_COLOR,
                                fg=self.MAIN_TEXT_COLOR)

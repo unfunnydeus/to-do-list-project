@@ -56,6 +56,20 @@ class ToDoList(Button, Label, Entry):
             root (tk.Tk): Главное окно приложения.
         """
 
+        self.paths = [
+            r'./assets/add_button.png',
+            r'./assets/add_button2.png',
+            r'./assets/clear_button.png',
+            r'./assets/clear_button2.png',
+            r'./assets/delete_button.png',
+            r'./assets/delete_button2.png',
+            r'./assets/exit_button.png',
+            r'./assets/exit_button2.png',
+            r'./assets/mark_done_button.png',
+            r'./assets/mark_done_button2.png',
+            r'./assets/To_do_list.png'
+        ]
+
         self.root = root
         self.root.title("To-Do List")
         self.root.geometry("1024x768")

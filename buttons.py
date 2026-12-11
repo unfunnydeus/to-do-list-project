@@ -10,8 +10,8 @@ class Button:
             frame (tk.Frame): Контейнер поля ввода.
         '''
 
-        add_button_image1 = self.create_image('./assets/add_button.png', 180, 60)
-        add_button_image2 = self.create_image('./assets/add_button2.png', 180, 60)
+        add_button_image1 = self.create_image(self.paths[0], 180, 60)
+        add_button_image2 = self.create_image(self.paths[1], 180, 60)
 
         add_button = tk.Button(frame, image=add_button_image1,
                                bg=self.BG_COLOR, bd=0,
@@ -34,8 +34,8 @@ class Button:
             frame (tk.Frame): Контейнер с нижними кнопками.
         '''
 
-        mark_done_button_image1 = self.create_image('./assets/mark_done_button.png', 150, 50)
-        mark_done_button_image2 = self.create_image('./assets/mark_done_button2.png', 150, 50)
+        mark_done_button_image1 = self.create_image(self.paths[8], 150, 50)
+        mark_done_button_image2 = self.create_image(self.paths[9], 150, 50)
 
         mark_done_button = tk.Button(frame, image=mark_done_button_image1,
                                      bg=self.BG_COLOR, bd=0,
@@ -59,8 +59,8 @@ class Button:
             frame (tk.Frame): Контейнер с нижними кнопками.
         '''
 
-        delete_button_image1 = self.create_image('./assets/delete_button.png', 150, 50)
-        delete_button_image2 = self.create_image('./assets/delete_button2.png', 150, 50)
+        delete_button_image1 = self.create_image(self.paths[4], 150, 50)
+        delete_button_image2 = self.create_image(self.paths[5], 150, 50)
 
         delete_button = tk.Button(frame, image=delete_button_image1,
                                   bg=self.BG_COLOR, bd=0,
@@ -84,8 +84,8 @@ class Button:
             frame (tk.Frame): Контейнер с нижними кнопками.
         '''
 
-        clear_button_image1 = self.create_image('./assets/clear_button.png', 150, 50)
-        clear_button_image2 = self.create_image('./assets/clear_button2.png', 150, 50)
+        clear_button_image1 = self.create_image(self.paths[2], 150, 50)
+        clear_button_image2 = self.create_image(self.paths[3], 150, 50)
 
         clear_button = tk.Button(frame, image=clear_button_image1,
                                  bg=self.BG_COLOR, bd=0,
@@ -108,8 +108,8 @@ class Button:
             self (ToDoList): Объект класса ToDoList.
         '''
 
-        exit_button_image1 = self.create_image('./assets/exit_button.png', 100, 66)
-        exit_button_image2 = self.create_image('./assets/exit_button2.png', 100, 66)
+        exit_button_image1 = self.create_image(self.paths[6], 100, 66)
+        exit_button_image2 = self.create_image(self.paths[7], 100, 66)
 
         exit_button = tk.Button(self.root, image=exit_button_image1,
                                      bg=self.BG_COLOR, bd=0,
