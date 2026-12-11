@@ -1,17 +1,40 @@
-import tkinter as tk
-from tkinter import ttk
-from tkinter import messagebox
-
 import ctypes
-from PIL import Image, ImageTk
-
-from hotkey import setup_hotkeys
-
 import sys
+import tkinter as tk
 from datetime import datetime
+from tkinter import messagebox, ttk
+
+from PIL import Image, ImageTk
+from pathlib import Path
+
+import config
+from hotkey import setup_hotkeys
+from storage import load_tasks, save_tasks
+from notifications import check_deadlines
 
 
 class ToDoList:
+    """Приложение для задач и дедлайнов:
+
+    Позволяет создавать, удалять и отмечать задачи
+    выполненными, устанавливать дедлайны и получать
+    уведомления о сроках выполнения.
+
+    Attributes:
+        BG_COLOR (str): Цвет фона приложения.
+        MAIN_TEXT_COLOR (str): Основной цвет текста.
+        BORDER_COLOR (str): Цвет границ элементов.
+        ENTRY_COLOR (str): Цвет фона полей ввода.
+        INFO_LABEL_COLOR (str): Цвет информационных сообщений.
+        root (tk.Tk): Главное окно приложения.
+        tasks (list[dict]): Список задач.
+        text_entry (tk.Entry): Поле ввода названия задачи.
+        deadline_entry (tk.Entry): Поле ввода дедлайна.
+        task_listbox (tk.Listbox): Список отображаемых задач.
+        info_label (tk.Label): Поле информационных сообщений.
+        notified_deadlines (set): Множество показанных уведомлений.
+    """
+
     BG_COLOR = '#02123C'
     MAIN_TEXT_COLOR = '#F3F5FF'
     BORDER_COLOR = "#888888"
@@ -19,6 +42,19 @@ class ToDoList:
     INFO_LABEL_COLOR = '#888888'
 
     def __init__(self, root):
+
+        """Инициализация приложения:
+
+        Настраивает главное окно, загружает сохраненные задачи,
+        создает графический интерфейс, подключает горячие клавиши
+        и запускает проверку дедлайнов.
+
+        Args:
+            root (tk.Tk): Главное окно приложения.
+
+        Returns:
+            None.
+        """
 
         self.root = root
         self.root.title("To-Do List")
@@ -29,10 +65,13 @@ class ToDoList:
         if sys.platform == "win32":
             ToDoList.set_dark_title_bar(self.root)
 
-        self.tasks = []
+        self.tasks = load_tasks()
         self.setup_ui()
+        self.refresh_listbox()
         setup_hotkeys(self)
-
+        self.notified_deadlines = set()
+        self.root.after(500, check_deadlines, self)
+    
     @classmethod
     def set_dark_title_bar(self, window):
         '''Сделать цвет рамки окна windows темным.
@@ -308,7 +347,7 @@ class ToDoList:
             PhotoImage: Объект с изображением.
         '''
 
-        image = Image.open(path)
+        image = Image.open(Path(__file__).resolve().parent / path)
 
         if x is not None and y is not None:
             image = image.resize((x, y))
@@ -347,6 +386,9 @@ class ToDoList:
             "Done": False,
             "deadline": deadline
         })
+
+        save_tasks(self.tasks)
+
 
         self.text_entry.delete(0, tk.END)
         self.deadline_entry.delete(0, tk.END)
@@ -390,6 +432,7 @@ class ToDoList:
             return
 
         self.tasks[index]["Done"] = True
+        save_tasks(self.tasks)
         self.info_label.config(text="Task marked as done!")
         self.refresh_listbox()
 
@@ -411,6 +454,7 @@ class ToDoList:
             return
 
         removed = self.tasks.pop(index)
+        save_tasks(self.tasks) # Сохранение после удаления задачи
         self.info_label.config(text=f"Deleted task: {removed['task']}")
         self.refresh_listbox()
 
@@ -434,6 +478,7 @@ class ToDoList:
         if messagebox.askyesno("Clear All",
                                "Are you sure you want to delete all tasks?"):
             self.tasks.clear()
+            save_tasks(self.tasks) # Сохранение после очистки списка задач
             self.refresh_listbox()
             self.info_label.config(text="All tasks cleared!")
 
