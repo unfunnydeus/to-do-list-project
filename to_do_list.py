@@ -63,7 +63,7 @@ class ToDoList(Button, Label, Entry):
         self.root.configure(bg=self.BG_COLOR)
 
         if sys.platform == "win32":
-            ToDoList.set_dark_title_bar(self.root)
+            self.set_dark_title_bar(self.root)
 
         self.tasks = load_tasks()
         self.setup_ui()
@@ -72,7 +72,6 @@ class ToDoList(Button, Label, Entry):
         self.notified_deadlines = set()
         self.root.after(500, check_deadlines, self)
     
-    @classmethod
     def set_dark_title_bar(self, window):
         '''Сделать цвет рамки окна windows темным.
 
@@ -112,7 +111,7 @@ class ToDoList(Button, Label, Entry):
         Args:
             self (ToDoList): Объект класса ToDoList.
         '''
-        
+
         self.setup_title_label()
 
         self.setup_entry_text_label()
@@ -150,6 +149,7 @@ class ToDoList(Button, Label, Entry):
         self.setup_mark_done_button(button_frame)
         self.setup_delete_button(button_frame)
         self.setup_clear_button(button_frame)
+        self.setup_exit_button()
 
     def parse_deadline(self, raw_text):
         '''Преобразует строку с датой в формат dd.mm.yyyy.

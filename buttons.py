@@ -100,3 +100,27 @@ class Button:
                               image=clear_button_image1))
 
         clear_button.pack(side='left', padx=5)
+
+    def setup_exit_button(self):
+        '''Создать и отобразить кнопку выхода.
+
+        Args:
+            self (ToDoList): Объект класса ToDoList.
+        '''
+
+        exit_button_image1 = self.create_image('./assets/exit_button.png', 100, 66)
+        exit_button_image2 = self.create_image('./assets/exit_button2.png', 100, 66)
+
+        exit_button = tk.Button(self.root, image=exit_button_image1,
+                                     bg=self.BG_COLOR, bd=0,
+                                     padx=10, command=quit)
+
+        exit_button.bind('<ButtonPress-1>',
+                         lambda event: event.widget.config(
+                             image=exit_button_image2,
+                             activebackground=self.BG_COLOR))
+        exit_button.bind('<ButtonRelease-1>',
+                         lambda event: event.widget.config(
+                             image=exit_button_image1))
+
+        exit_button.place(x=930, y=693)
