@@ -8,6 +8,9 @@ class Button:
         Args:
             self (ToDoList): Объект класса ToDoList.
             frame (tk.Frame): Контейнер поля ввода.
+        
+        Returns:
+            Button: объект кнопки для добавления задачи.
         '''
 
         add_button_image1 = self.create_image(self.paths[0], 180, 60)
@@ -25,12 +28,17 @@ class Button:
 
         add_button.pack(side='top', padx=10)
 
+        return add_button
+
     def setup_mark_done_button(self, frame):
         '''Создать и отобразить кнопку mark_done_button.
 
         Args:
             self (ToDoList): Объект класса ToDoList.
             frame (tk.Frame): Контейнер с нижними кнопками.
+        
+        Returns:
+            Button: Объект кнопки mark_done_button
         '''
 
         mark_done_button_image1 = self.create_image(self.paths[8], 150, 50)
@@ -48,12 +56,17 @@ class Button:
 
         mark_done_button.pack(side='left', padx=5)
 
+        return mark_done_button
+
     def setup_delete_button(self, frame):
         '''Создать и отобразить кнопку удаления задачи.
 
         Args:
             self (ToDoList): Объект класса ToDoList.
             frame (tk.Frame): Контейнер с нижними кнопками.
+        
+        Returns:
+            Button: Объект кнопки удаления задачи.
         '''
 
         delete_button_image1 = self.create_image(self.paths[4], 150, 50)
@@ -71,12 +84,17 @@ class Button:
 
         delete_button.pack(side='left', padx=5)
 
+        return delete_button
+
     def setup_clear_button(self, frame):
         '''Создать и отобразить кнопку удаления всех задач.
 
         Args:
             self (ToDoList): Объект класса ToDoList.
             frame (tk.Frame): Контейнер с нижними кнопками.
+
+        Returns:
+            Button: Объект кнопки удаления всех задач.
         '''
 
         clear_button_image1 = self.create_image(self.paths[2], 150, 50)
@@ -94,11 +112,16 @@ class Button:
 
         clear_button.pack(side='left', padx=5)
 
+        return clear_button
+
     def setup_exit_button(self):
         '''Создать и отобразить кнопку выхода.
 
         Args:
             self (ToDoList): Объект класса ToDoList.
+
+        Returns:
+            Button: Объект кнопки выхода.
         '''
 
         exit_button_image1 = self.create_image(self.paths[6], 100, 66)
@@ -114,3 +137,5 @@ class Button:
                          lambda event: event.widget.config(image=exit_button_image1))
 
         exit_button.place(x=930, y=693)
+
+        return exit_button
