@@ -11,9 +11,12 @@ import config
 from hotkey import setup_hotkeys
 from storage import load_tasks, save_tasks
 from notifications import check_deadlines
+from buttons import Button
+from labels import Label
+from entries import Entry
 
 
-class ToDoList:
+class ToDoList(Button, Label, Entry):
     """Приложение для задач и дедлайнов:
 
     Позволяет создавать, удалять и отмечать задачи
@@ -51,10 +54,21 @@ class ToDoList:
 
         Args:
             root (tk.Tk): Главное окно приложения.
-
-        Returns:
-            None.
         """
+
+        self.paths = [
+            r'./assets/add_button.png',
+            r'./assets/add_button2.png',
+            r'./assets/clear_button.png',
+            r'./assets/clear_button2.png',
+            r'./assets/delete_button.png',
+            r'./assets/delete_button2.png',
+            r'./assets/exit_button.png',
+            r'./assets/exit_button2.png',
+            r'./assets/mark_done_button.png',
+            r'./assets/mark_done_button2.png',
+            r'./assets/To_do_list.png'
+        ]
 
         self.root = root
         self.root.title("To-Do List")
@@ -63,7 +77,7 @@ class ToDoList:
         self.root.configure(bg=self.BG_COLOR)
 
         if sys.platform == "win32":
-            ToDoList.set_dark_title_bar(self.root)
+            self.set_dark_title_bar(self.root)
 
         self.tasks = load_tasks()
         self.setup_ui()
@@ -72,16 +86,12 @@ class ToDoList:
         self.notified_deadlines = set()
         self.root.after(500, check_deadlines, self)
     
-    @classmethod
     def set_dark_title_bar(self, window):
         '''Сделать цвет рамки окна windows темным.
 
         ARGS:
             self (ToDoList): Объект класса ToDoList.
             window (Tk): Окно приложения ToDoList.
-
-        RETURNS:
-            None.
         '''
 
         window.update()
@@ -114,64 +124,20 @@ class ToDoList:
 
         Args:
             self (ToDoList): Объект класса ToDoList.
-
-        Returns:
-            None.
         '''
-        title_label_image = self.create_image(r"./assets/To_do_list.png", 404, 101)
-        title_lable = tk.Label(self.root, image=title_label_image,
-                               bg=self.BG_COLOR,
-                               fg=self.MAIN_TEXT_COLOR)
-        title_lable.image = title_label_image
-        title_lable.pack(pady=10)
 
-        entry_text_lable = tk.Label(self.root, text='Введите название задачи:',
-                                    font=('Helvetica', 14, 'bold'),
-                                    bg=self.BG_COLOR, fg=self.MAIN_TEXT_COLOR)
-        entry_text_lable.pack(anchor='nw', padx=20)
+        self.setup_title_label()
+
+        self.setup_entry_text_label()
 
         input_frame = tk.Frame(self.root, bg=self.BG_COLOR)
         input_frame.pack(anchor='nw', pady=0)
 
-        self.text_entry = tk.Entry(input_frame,
-                                   font=('Helvetica', 14), width=65,
-                                   highlightthickness=3, relief='flat',
-                                   highlightbackground=self.BORDER_COLOR,
-                                   bg=self.ENTRY_COLOR, fg=self.MAIN_TEXT_COLOR,
-                                   insertbackground=self.MAIN_TEXT_COLOR)
-        self.text_entry.pack(side='left', padx=20, pady=0)
+        self.setup_text_entry(input_frame)
+        self.setup_add_button(input_frame)
 
-        add_button_image1 = self.create_image('./assets/add_button.png', 180, 60)
-        add_button_image2 = self.create_image('./assets/add_button2.png', 180, 60)
-
-        add_button = tk.Button(input_frame, image=add_button_image1,
-                               bg=self.BG_COLOR, bd=0,
-                               padx=10, command=self.add_task)
-
-        add_button.bind('<ButtonPress-1>',
-                        lambda event: event.widget.config(
-                            image=add_button_image2,
-                            activebackground=self.BG_COLOR))
-        add_button.bind('<ButtonRelease-1>',
-                        lambda event: event.widget.config(image=add_button_image1))
-
-        add_button.pack(side='top', padx=10)
-
-        entry_text_lable = tk.Label(
-            self.root,
-            text='Введите дедлайн задачи (формат: dd.mm.yyyy):',
-            font=('Helvetica', 14, 'bold'),
-            bg=self.BG_COLOR, fg=self.MAIN_TEXT_COLOR
-        )
-        entry_text_lable.pack(anchor='nw', padx=20)
-
-        self.deadline_entry = tk.Entry(self.root,
-                                       font=('Helvetica', 14), width=65,
-                                       highlightthickness=3, relief='flat',
-                                       highlightbackground=self.BORDER_COLOR,
-                                       bg=self.ENTRY_COLOR, fg=self.MAIN_TEXT_COLOR,
-                                       insertbackground=self.MAIN_TEXT_COLOR)
-        self.deadline_entry.pack(anchor='nw', padx=20, pady=0)
+        self.setup_deadline_text_label()
+        self.setup_deadline_entry()
 
         list_frame = tk.Frame(self.root, bg=self.BG_COLOR)
         list_frame.pack(padx=20, pady=10, fill='both', expand=True)
@@ -189,64 +155,15 @@ class ToDoList:
         self.task_listbox.config(yscrollcommand=scrollbar.set)
         scrollbar.config(command=self.task_listbox.yview)
 
-        self.info_label = tk.Label(self.root, text='',
-                                   font=('Helvetica', 11, 'bold'),
-                                   bg=self.BG_COLOR, fg=self.INFO_LABEL_COLOR)
-        self.info_label.pack(pady=5)
+        self.setup_info_label()
 
         button_frame = tk.Frame(self.root, bg=self.BG_COLOR)
         button_frame.pack(pady=10)
 
-        mark_done_button_image1 = self.create_image('./assets/mark_done_button.png', 150, 50)
-        mark_done_button_image2 = self.create_image('./assets/mark_done_button2.png', 150, 50)
-
-        mark_done_button = tk.Button(button_frame, image=mark_done_button_image1,
-                                     bg=self.BG_COLOR, bd=0,
-                                     padx=10, command=self.mark_done)
-
-        mark_done_button.bind('<ButtonPress-1>',
-                              lambda event: event.widget.config(
-                                  image=mark_done_button_image2,
-                                  activebackground=self.BG_COLOR))
-        mark_done_button.bind('<ButtonRelease-1>',
-                              lambda event: event.widget.config(
-                                  image=mark_done_button_image1))
-
-        mark_done_button.pack(side='left', padx=5)
-
-        delete_button_image1 = self.create_image('./assets/delete_button.png', 150, 50)
-        delete_button_image2 = self.create_image('./assets/delete_button2.png', 150, 50)
-
-        delete_button = tk.Button(button_frame, image=delete_button_image1,
-                                  bg=self.BG_COLOR, bd=0,
-                                  padx=10, command=self.delete_task)
-
-        delete_button.bind('<ButtonPress-1>',
-                           lambda event: event.widget.config(
-                               image=delete_button_image2,
-                               activebackground=self.BG_COLOR))
-        delete_button.bind('<ButtonRelease-1>',
-                           lambda event: event.widget.config(
-                               image=delete_button_image1))
-
-        delete_button.pack(side='left', padx=5)
-
-        clear_button_image1 = self.create_image('./assets/clear_button.png', 150, 50)
-        clear_button_image2 = self.create_image('./assets/clear_button2.png', 150, 50)
-
-        clear_button = tk.Button(button_frame, image=clear_button_image1,
-                                 bg=self.BG_COLOR, bd=0,
-                                 padx=10, command=self.clear_all)
-
-        clear_button.bind('<ButtonPress-1>',
-                          lambda event: event.widget.config(
-                              image=clear_button_image2,
-                              activebackground=self.BG_COLOR))
-        clear_button.bind('<ButtonRelease-1>',
-                          lambda event: event.widget.config(
-                              image=clear_button_image1))
-
-        clear_button.pack(side='left', padx=5)
+        self.setup_mark_done_button(button_frame)
+        self.setup_delete_button(button_frame)
+        self.setup_clear_button(button_frame)
+        self.setup_exit_button()
 
     def parse_deadline(self, raw_text):
         '''Преобразует строку с датой в формат dd.mm.yyyy.
@@ -319,9 +236,6 @@ class ToDoList:
 
         Args:
             self (ToDoList): Объект класса ToDoList.
-
-        Returns:
-            None.
         '''
 
         self.task_listbox.delete(0, tk.END)
@@ -365,9 +279,6 @@ class ToDoList:
         Args:
             self (ToDoList): Объект класса ToDoList.
             event: Необязательный аргумент события.
-
-        Returns:
-            None.
         '''
 
         task_text = self.text_entry.get().strip()
@@ -422,9 +333,6 @@ class ToDoList:
         Args:
             self (ToDoList): Объект класса ToDoList.
             event: Необязательный аргумент события.
-
-        Returns:
-            None.
         '''
 
         index = self.get_selected_index()
@@ -444,9 +352,6 @@ class ToDoList:
         Args:
             self (ToDoList): Объект класса ToDoList.
             event: Необязательный аргумент события.
-
-        Returns:
-            None.
         '''
 
         index = self.get_selected_index()
@@ -466,9 +371,6 @@ class ToDoList:
 
         Args:
             self (ToDoList): Объект класса ToDoList.
-
-        Returns:
-            None.
         '''
 
         if not self.tasks:
@@ -478,7 +380,7 @@ class ToDoList:
         if messagebox.askyesno("Clear All",
                                "Are you sure you want to delete all tasks?"):
             self.tasks.clear()
-            save_tasks(self.tasks) # Сохранение после очистки списка задач
+            save_tasks(self.tasks)
             self.refresh_listbox()
             self.info_label.config(text="All tasks cleared!")
 
