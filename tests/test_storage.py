@@ -1,0 +1,46 @@
+import json
+
+import pytest
+
+from storage import load_tasks, save_tasks
+
+
+def test_save_and_load_tasks(tmp_path):
+    path = tmp_path / "tasks.json"
+    tasks = [{"task": "Сделать лабу", "Done": True, "deadline": "18.12.2026"}]
+
+    save_tasks(tasks, path)
+
+    assert load_tasks(path) == tasks
+
+
+def test_save_empty_list_replaces_old_tasks(tmp_path):
+    path = tmp_path / "tasks.json"
+    save_tasks([{"task": "Старая задача", "Done": False}], path)
+
+    save_tasks([], path)
+
+    assert load_tasks(path) == []
+
+
+def test_load_missing_file_returns_empty_list(tmp_path):
+    assert load_tasks(tmp_path / "missing.json") == []
+
+
+def test_load_invalid_json_raises_error(tmp_path):
+    path = tmp_path / "tasks.json"
+    path.write_text("{", encoding="utf-8")
+
+    with pytest.raises(json.JSONDecodeError):
+        load_tasks(path)
+
+
+def test_failed_save_keeps_previous_tasks(tmp_path):
+    path = tmp_path / "tasks.json"
+    tasks = [{"task": "Сделать лабу", "Done": False}]
+    save_tasks(tasks, path)
+
+    with pytest.raises(TypeError):
+        save_tasks([object()], path)
+
+    assert load_tasks(path) == tasks

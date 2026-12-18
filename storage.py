@@ -1,4 +1,6 @@
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def save_tasks(tasks, path="tasks.json"):
@@ -17,8 +19,12 @@ def save_tasks(tasks, path="tasks.json"):
         OSError: Не удалось открыть или записать файл.
         TypeError: Данные невозможно преобразовать в JSON.
     """
-    with open(path, "w", encoding="utf-8") as file:
-        json.dump(tasks, file, ensure_ascii=False, indent=4)
+    path = Path(path)
+    with TemporaryDirectory(dir=path.parent) as folder:
+        temporary_file = Path(folder) / path.name
+        with temporary_file.open("w", encoding="utf-8") as file:
+            json.dump(tasks, file, ensure_ascii=False, indent=4)
+        temporary_file.replace(path)
 
 
 def load_tasks(path="tasks.json"):

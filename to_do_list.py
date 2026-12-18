@@ -1,4 +1,5 @@
 import ctypes
+import json
 import sys
 import tkinter as tk
 from datetime import datetime
@@ -226,7 +227,7 @@ class ToDoList(Button, Label, Entry):
                                  "Такой даты не существует")
             return False
 
-        return pad2(str(dt.day)) + "." + pad2(str(dt.month)) + "." + str(dt.year)
+        return f"{dt.day:02d}.{dt.month:02d}.{dt.year:04d}"
 
     def refresh_listbox(self):
         '''Обновить отображение списка задач.
@@ -387,5 +388,11 @@ class ToDoList(Button, Label, Entry):
 
 if __name__ == "__main__":
     root = tk.Tk()
-    app = ToDoList(root)
+    try:
+        app = ToDoList(root)
+    except (OSError, json.JSONDecodeError) as error:
+        root.withdraw()
+        messagebox.showerror("Не удалось запустить To-Do List", str(error), parent=root)
+        root.destroy()
+        raise SystemExit(1) from error
     root.mainloop()

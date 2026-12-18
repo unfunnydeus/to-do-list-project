@@ -9,9 +9,10 @@ def check_deadlines(app):
         if task["Done"] or not task.get("deadline"):
             continue
 
-        deadline = datetime.strptime(
-            task["deadline"], "%d.%m.%Y"
-        ).date()
+        try:
+            deadline = datetime.strptime(task["deadline"], "%d.%m.%Y").date()
+        except (ValueError, TypeError):
+            continue
 
         days_left = (deadline - today).days
 
