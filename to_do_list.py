@@ -127,7 +127,13 @@ class ToDoList(Button, Label, Entry):
             self (ToDoList): Объект класса ToDoList.
         '''
 
-        self.setup_title_label()
+        folder = Path(__file__).resolve().parent
+        use_images = all((folder / path).is_file() for path in self.paths)
+        if use_images:
+            self.setup_title_label()
+        else:
+            tk.Label(self.root, text="To-Do List", font=("Helvetica", 24),
+                     bg=self.BG_COLOR, fg=self.MAIN_TEXT_COLOR).pack(pady=20)
 
         self.setup_entry_text_label()
 
@@ -135,7 +141,10 @@ class ToDoList(Button, Label, Entry):
         input_frame.pack(anchor='nw', pady=0)
 
         self.setup_text_entry(input_frame)
-        self.setup_add_button(input_frame)
+        if use_images:
+            self.setup_add_button(input_frame)
+        else:
+            tk.Button(input_frame, text="Добавить", command=self.add_task).pack(side="left")
 
         self.setup_deadline_text_label()
         self.setup_deadline_entry()
@@ -160,6 +169,13 @@ class ToDoList(Button, Label, Entry):
 
         button_frame = tk.Frame(self.root, bg=self.BG_COLOR)
         button_frame.pack(pady=10)
+
+        if not use_images:
+            tk.Button(button_frame, text="Выполнено", command=self.mark_done).pack(side="left")
+            tk.Button(button_frame, text="Удалить", command=self.delete_task).pack(side="left")
+            tk.Button(button_frame, text="Очистить", command=self.clear_all).pack(side="left")
+            tk.Button(button_frame, text="Выход", command=self.root.destroy).pack(side="left")
+            return
 
         self.setup_mark_done_button(button_frame)
         self.setup_delete_button(button_frame)

@@ -44,3 +44,15 @@ def test_failed_save_keeps_previous_tasks(tmp_path):
         save_tasks([object()], path)
 
     assert load_tasks(path) == tasks
+
+
+def test_tasks_survive_change_of_folder(tmp_path, monkeypatch):
+    monkeypatch.setattr("storage.TASKS_FILE", tmp_path / "tasks.json")
+    other = tmp_path / "other"
+    other.mkdir()
+    monkeypatch.chdir(other)
+    tasks = [{"task": "Доклад", "Done": True}]
+    save_tasks(tasks)
+
+    monkeypatch.chdir(tmp_path)
+    assert load_tasks() == tasks

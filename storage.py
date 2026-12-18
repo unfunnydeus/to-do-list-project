@@ -3,7 +3,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-def save_tasks(tasks, path="tasks.json"):
+from config import STORAGE_PATH
+
+
+TASKS_FILE = Path(__file__).resolve().parent / STORAGE_PATH
+
+
+def save_tasks(tasks, path=None):
     """Сохраняет список задач в JSON файл
 
     Записывает задачи, их статусы и дедлайны в файл.
@@ -19,6 +25,8 @@ def save_tasks(tasks, path="tasks.json"):
         OSError: Не удалось открыть или записать файл.
         TypeError: Данные невозможно преобразовать в JSON.
     """
+    if path is None:
+        path = TASKS_FILE
     path = Path(path)
     with TemporaryDirectory(dir=path.parent) as folder:
         temporary_file = Path(folder) / path.name
@@ -27,7 +35,7 @@ def save_tasks(tasks, path="tasks.json"):
         temporary_file.replace(path)
 
 
-def load_tasks(path="tasks.json"):
+def load_tasks(path=None):
     """Загружает список задач из JSON файл
 
     Считывает сохраненные задачи, их статусы и дедлайны.
@@ -44,6 +52,8 @@ def load_tasks(path="tasks.json"):
         json.JSONDecodeError: Некорректное содержимое JSON.
         OSError: Не удалось прочитать файл.
     """
+    if path is None:
+        path = TASKS_FILE
     try:
         with open(path, "r", encoding="utf-8") as file:
             return json.load(file)
