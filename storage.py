@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-
 from config import STORAGE_PATH
 
 
@@ -39,7 +38,7 @@ def load_tasks(path=None):
     """Загружает список задач из JSON файл
 
     Считывает сохраненные задачи, их статусы и дедлайны.
-    Если файл отсутствует, возвращает пустой список.
+    При первом запуске создаёт файл с пустым списком.
 
     Args:
         path (str): Путь к файлу сохранения.
@@ -58,4 +57,5 @@ def load_tasks(path=None):
         with open(path, "r", encoding="utf-8") as file:
             return json.load(file)
     except FileNotFoundError:
+        save_tasks([], path)
         return []

@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local task data and desktop metadata
+/tasks.json
+.DS_Store
+Thumbs.db
+Desktop.ini

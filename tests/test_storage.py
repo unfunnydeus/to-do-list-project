@@ -23,8 +23,10 @@ def test_save_empty_list_replaces_old_tasks(tmp_path):
     assert load_tasks(path) == []
 
 
-def test_load_missing_file_returns_empty_list(tmp_path):
-    assert load_tasks(tmp_path / "missing.json") == []
+def test_first_launch_creates_empty_list(tmp_path):
+    path = tmp_path / "tasks.json"
+    assert load_tasks(path) == []
+    assert json.loads(path.read_text(encoding="utf-8")) == []
 
 
 def test_load_invalid_json_raises_error(tmp_path):

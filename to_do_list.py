@@ -3,12 +3,11 @@ import json
 import sys
 import tkinter as tk
 from datetime import datetime
-from tkinter import messagebox, ttk
+from tkinter import messagebox
 
 from PIL import Image, ImageTk
 from pathlib import Path
 
-import config
 from hotkey import setup_hotkeys
 from storage import load_tasks, save_tasks
 from notifications import check_deadlines
