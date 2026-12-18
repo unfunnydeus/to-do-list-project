@@ -1,3 +1,5 @@
+"""Тест привязки горячих клавиш к полям ввода и списку задач."""
+
 from unittest.mock import Mock
 
 from hotkey import setup_hotkeys

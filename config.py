@@ -1,3 +1,23 @@
+"""Настройки окна, оформления, хранения задач и горячих клавиш.
+
+Attributes:
+    WINDOW_TITLE (str): Заголовок главного окна.
+    WINDOW_WIDTH (int): Ширина окна в пикселях.
+    WINDOW_HEIGHT (int): Высота окна в пикселях.
+    WINDOW_RESIZABLE (bool): Разрешено ли изменять размер окна.
+    BG_COLOR (str): Цвет фона приложения.
+    MAIN_TEXT_COLOR (str): Основной цвет текста.
+    BORDER_COLOR (str): Цвет границ элементов интерфейса.
+    ENTRY_COLOR (str): Цвет фона полей ввода и списка задач.
+    INFO_LABEL_COLOR (str): Цвет сообщения о последнем действии.
+    FONT_FAMILY (str): Название шрифта.
+    FONT_SIZE (int): Размер основного шрифта.
+    INFO_FONT_SIZE (int): Размер шрифта информационных сообщений.
+    STORAGE_PATH (str): Путь к файлу задач относительно папки модуля storage.
+    AUTOSAVE (bool): Флаг автоматического сохранения задач.
+    HOTKEYS (dict[str, str]): Соответствие действий сочетаниям клавиш Tkinter.
+"""
+
 # Window
 WINDOW_TITLE = "To-Do List"
 WINDOW_WIDTH = 1024
