@@ -382,7 +382,7 @@ class ToDoList(Button, Label, Entry):
             return
 
         removed = self.tasks.pop(index)
-        save_tasks(self.tasks) # Сохранение после удаления задачи
+        save_tasks(self.tasks) 
         self.info_label.config(text=f"Deleted task: {removed['task']}")
         self.refresh_listbox()
 
