@@ -1,13 +1,20 @@
+"""Главное окно и запуск приложения To-Do List.
+
+Класс ToDoList управляет списком задач и проверяет введённые даты.
+При запуске модуля как программы создаётся окно Tkinter, загружаются
+сохранённые задачи и запускается цикл обработки событий.
+"""
+
 import ctypes
+import json
 import sys
 import tkinter as tk
 from datetime import datetime
-from tkinter import messagebox, ttk
+from pathlib import Path
+from tkinter import messagebox
 
 from PIL import Image, ImageTk
-from pathlib import Path
 
-import config
 from hotkey import setup_hotkeys
 from storage import load_tasks, save_tasks
 from notifications import check_deadlines
@@ -36,6 +43,7 @@ class ToDoList(Button, Label, Entry):
         task_listbox (tk.Listbox): Список отображаемых задач.
         info_label (tk.Label): Поле информационных сообщений.
         notified_deadlines (set): Множество показанных уведомлений.
+        paths (list): Список всех путей, которые использует приложение.
     """
 
     BG_COLOR = '#02123C'
@@ -89,7 +97,7 @@ class ToDoList(Button, Label, Entry):
     def set_dark_title_bar(self, window):
         '''Сделать цвет рамки окна windows темным.
 
-        ARGS:
+        Args:
             self (ToDoList): Объект класса ToDoList.
             window (Tk): Окно приложения ToDoList.
         '''
@@ -126,7 +134,13 @@ class ToDoList(Button, Label, Entry):
             self (ToDoList): Объект класса ToDoList.
         '''
 
-        self.setup_title_label()
+        folder = Path(__file__).resolve().parent
+        use_images = all((folder / path).is_file() for path in self.paths)
+        if use_images:
+            self.setup_title_label()
+        else:
+            tk.Label(self.root, text="To-Do List", font=("Helvetica", 24),
+                     bg=self.BG_COLOR, fg=self.MAIN_TEXT_COLOR).pack(pady=20)
 
         self.setup_entry_text_label()
 
@@ -134,7 +148,10 @@ class ToDoList(Button, Label, Entry):
         input_frame.pack(anchor='nw', pady=0)
 
         self.setup_text_entry(input_frame)
-        self.setup_add_button(input_frame)
+        if use_images:
+            self.setup_add_button(input_frame)
+        else:
+            tk.Button(input_frame, text="Добавить", command=self.add_task).pack(side="left")
 
         self.setup_deadline_text_label()
         self.setup_deadline_entry()
@@ -159,6 +176,13 @@ class ToDoList(Button, Label, Entry):
 
         button_frame = tk.Frame(self.root, bg=self.BG_COLOR)
         button_frame.pack(pady=10)
+
+        if not use_images:
+            tk.Button(button_frame, text="Выполнено", command=self.mark_done).pack(side="left")
+            tk.Button(button_frame, text="Удалить", command=self.delete_task).pack(side="left")
+            tk.Button(button_frame, text="Очистить", command=self.clear_all).pack(side="left")
+            tk.Button(button_frame, text="Выход", command=self.root.destroy).pack(side="left")
+            return
 
         self.setup_mark_done_button(button_frame)
         self.setup_delete_button(button_frame)
@@ -226,7 +250,7 @@ class ToDoList(Button, Label, Entry):
                                  "Такой даты не существует")
             return False
 
-        return pad2(str(dt.day)) + "." + pad2(str(dt.month)) + "." + str(dt.year)
+        return f"{dt.day:02d}.{dt.month:02d}.{dt.year:04d}"
 
     def refresh_listbox(self):
         '''Обновить отображение списка задач.
@@ -251,13 +275,13 @@ class ToDoList(Button, Label, Entry):
     def create_image(self, path, x=None, y=None):
         '''Создать объект с изображением.
 
-        ARGS:
+        Args:
             self (ToDoList): Объект класса ToDoList.
             path (str): Путь к файлу с изображением.
             x (int): Масштабирование изображения по горизонтали.
             y (int): Масштабирование изображения по вертикали.
 
-        RETURNS:
+        Returns:
             PhotoImage: Объект с изображением.
         '''
 
@@ -359,7 +383,7 @@ class ToDoList(Button, Label, Entry):
             return
 
         removed = self.tasks.pop(index)
-        save_tasks(self.tasks) # Сохранение после удаления задачи
+        save_tasks(self.tasks) 
         self.info_label.config(text=f"Deleted task: {removed['task']}")
         self.refresh_listbox()
 
@@ -387,5 +411,11 @@ class ToDoList(Button, Label, Entry):
 
 if __name__ == "__main__":
     root = tk.Tk()
-    app = ToDoList(root)
+    try:
+        app = ToDoList(root)
+    except (OSError, json.JSONDecodeError) as error:
+        root.withdraw()
+        messagebox.showerror("Не удалось запустить To-Do List", str(error), parent=root)
+        root.destroy()
+        raise SystemExit(1) from error
     root.mainloop()

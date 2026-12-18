@@ -1,3 +1,11 @@
+"""Напоминания о дедлайнах невыполненных задач.
+
+В одном окне отображаются просроченные задачи и задачи с дедлайном
+на сегодня или завтра. Следующая проверка назначается через минуту.
+Пока приложение открыто, напоминание с тем же названием задачи и
+дедлайном не повторяется в течение дня.
+"""
+
 from datetime import datetime
 from tkinter import messagebox
 
@@ -9,9 +17,10 @@ def check_deadlines(app):
         if task["Done"] or not task.get("deadline"):
             continue
 
-        deadline = datetime.strptime(
-            task["deadline"], "%d.%m.%Y"
-        ).date()
+        try:
+            deadline = datetime.strptime(task["deadline"], "%d.%m.%Y").date()
+        except (ValueError, TypeError):
+            continue
 
         days_left = (deadline - today).days
 

@@ -1,7 +1,15 @@
+"""Графические кнопки для работы со списком задач и выхода из приложения."""
+
 import tkinter as tk
 
 
 class Button:
+    """Создаёт и размещает кнопки в окне приложения ToDoList.
+
+    Для каждой кнопки задаёт действие и два изображения. При нажатии
+    кнопки мыши изображение меняется, а при отпускании восстанавливается.
+    """
+
     def setup_add_button(self, frame):
         '''Создать и отобразить кнопку добавления задачи.
 
@@ -10,7 +18,7 @@ class Button:
             frame (tk.Frame): Контейнер поля ввода.
         
         Returns:
-            Button: объект кнопки для добавления задачи.
+            tk.Button: объект кнопки для добавления задачи.
         '''
 
         add_button_image1 = self.create_image(self.paths[0], 180, 60)
@@ -38,7 +46,7 @@ class Button:
             frame (tk.Frame): Контейнер с нижними кнопками.
         
         Returns:
-            Button: Объект кнопки mark_done_button
+            tk.Button: Объект кнопки mark_done_button
         '''
 
         mark_done_button_image1 = self.create_image(self.paths[8], 150, 50)
@@ -66,7 +74,7 @@ class Button:
             frame (tk.Frame): Контейнер с нижними кнопками.
         
         Returns:
-            Button: Объект кнопки удаления задачи.
+            tk.Button: Объект кнопки удаления задачи.
         '''
 
         delete_button_image1 = self.create_image(self.paths[4], 150, 50)
@@ -94,7 +102,7 @@ class Button:
             frame (tk.Frame): Контейнер с нижними кнопками.
 
         Returns:
-            Button: Объект кнопки удаления всех задач.
+            tk.Button: Объект кнопки удаления всех задач.
         '''
 
         clear_button_image1 = self.create_image(self.paths[2], 150, 50)
@@ -121,7 +129,7 @@ class Button:
             self (ToDoList): Объект класса ToDoList.
 
         Returns:
-            Button: Объект кнопки выхода.
+            tk.Button: Объект кнопки выхода.
         '''
 
         exit_button_image1 = self.create_image(self.paths[6], 100, 66)
