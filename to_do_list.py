@@ -10,10 +10,10 @@ import json
 import sys
 import tkinter as tk
 from datetime import datetime
+from pathlib import Path
 from tkinter import messagebox
 
 from PIL import Image, ImageTk
-from pathlib import Path
 
 from hotkey import setup_hotkeys
 from storage import load_tasks, save_tasks
@@ -43,6 +43,7 @@ class ToDoList(Button, Label, Entry):
         task_listbox (tk.Listbox): Список отображаемых задач.
         info_label (tk.Label): Поле информационных сообщений.
         notified_deadlines (set): Множество показанных уведомлений.
+        paths (list): Список всех путей, которые использует приложение.
     """
 
     BG_COLOR = '#02123C'
@@ -96,7 +97,7 @@ class ToDoList(Button, Label, Entry):
     def set_dark_title_bar(self, window):
         '''Сделать цвет рамки окна windows темным.
 
-        ARGS:
+        Args:
             self (ToDoList): Объект класса ToDoList.
             window (Tk): Окно приложения ToDoList.
         '''
@@ -274,13 +275,13 @@ class ToDoList(Button, Label, Entry):
     def create_image(self, path, x=None, y=None):
         '''Создать объект с изображением.
 
-        ARGS:
+        Args:
             self (ToDoList): Объект класса ToDoList.
             path (str): Путь к файлу с изображением.
             x (int): Масштабирование изображения по горизонтали.
             y (int): Масштабирование изображения по вертикали.
 
-        RETURNS:
+        Returns:
             PhotoImage: Объект с изображением.
         '''
 
