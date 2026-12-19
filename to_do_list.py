@@ -78,6 +78,8 @@ class ToDoList(Button, Label, Entry):
             r'./assets/To_do_list.png'
         ]
 
+        self.check_assets()
+
         self.root = root
         self.root.title("To-Do List")
         self.root.geometry("1024x768")
@@ -407,6 +409,81 @@ class ToDoList(Button, Label, Entry):
             save_tasks(self.tasks)
             self.refresh_listbox()
             self.info_label.config(text="All tasks cleared!")
+
+    def check_assets(self):
+        '''Проверить наличие папки assets и необходимых изображений.
+
+        Проверяет существование папки assets в каталоге проекта
+        и всех изображений, пути к которым хранятся в self.paths.
+        Если папка или отдельные изображения отсутствуют,
+        запрашивает у пользователя новые пути через консоль.
+        Обновляет self.paths, сохраняя абсолютные пути к файлам.
+
+        Args:
+            self (ToDoList): Объект класса ToDoList.
+        '''
+
+        project_dir = Path(__file__).resolve().parent
+        assets_dir = project_dir / "assets"
+
+        
+        if not assets_dir.is_dir():
+            while True:
+                print(f"Папка assets не найдена: {assets_dir}")
+
+                try:
+                    entered_path = input(
+                        "Введите полный путь к папке assets: "
+                    ).strip().strip('"')
+                except (EOFError, OSError):
+                    return
+
+                if not entered_path:
+                    print("Путь не может быть пустым.")
+                    continue
+
+                candidate = Path(entered_path).expanduser()
+
+                if candidate.is_dir():
+                    assets_dir = candidate.resolve()
+                    break
+
+                print("Указанная папка не существует. Попробуйте ещё раз.")
+
+        
+        self.paths = [
+            str((assets_dir / Path(path).name).resolve())
+            for path in self.paths
+        ]
+
+        
+        for index, image_path in enumerate(self.paths):
+
+            if Path(image_path).is_file():
+                continue
+
+            while True:
+                print(f"Файл не найден: {image_path}")
+
+                try:
+                    entered_path = input(
+                        f"Введите новый путь к файлу "
+                        f"{Path(image_path).name}: "
+                    ).strip().strip('"')
+                except (EOFError, OSError):
+                    return
+
+                if not entered_path:
+                    print("Путь не может быть пустым.")
+                    continue
+
+                candidate = Path(entered_path).expanduser()
+
+                if candidate.is_file():
+                    self.paths[index] = str(candidate.resolve())
+                    break
+
+                print("Файл не найден. Попробуйте ещё раз.")
 
 
 if __name__ == "__main__":
